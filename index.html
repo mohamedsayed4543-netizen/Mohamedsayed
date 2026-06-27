@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار محور الحاسب الآلي (نسخة 3) | ببساطة - مسابقة معلم مساعد 2026</title>
+<style>
+  :root{
+    --ink:#0e2438;
+    --paper:#f6f3ec;
+    --paper-2:#ffffff;
+    --line:#d8d2c2;
+    --accent:#1f6f5c;
+    --accent-2:#c25b2e;
+    --gold:#b8893f;
+    --danger:#a4332a;
+    --muted:#5b6b75;
+    --shadow: 0 10px 30px -12px rgba(14,36,56,.25);
+    --radius: 14px;
+    --mono: 'Courier New', monospace;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(900px 500px at 90% -10%, rgba(31,111,92,.10), transparent 60%),
+      radial-gradient(700px 500px at -10% 110%, rgba(194,91,46,.10), transparent 60%),
+      var(--paper);
+    color:var(--ink);
+    font-family:'Tahoma','Segoe UI',-apple-system,sans-serif;
+    min-height:100vh;
+    direction:rtl;
+    line-height:1.6;
+  }
+
+  .wrap{max-width:880px;margin:0 auto;padding:18px 16px 60px;}
+
+  /* ===== Top bar ===== */
+  .topbar{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:10px; padding:10px 4px 18px;
+    border-bottom:1px solid var(--line);
+    margin-bottom:18px;
+    flex-wrap:wrap;
+  }
+  .brand{display:flex; align-items:center; gap:10px;}
+  .brand-mark{
+    width:40px;height:40px;border-radius:10px;
+    background:linear-gradient(135deg,var(--accent),#143f34);
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-weight:800;font-size:17px;flex-shrink:0;
+    box-shadow: var(--shadow);
+  }
+  .brand-text .t1{font-weight:800;font-size:15px;letter-spacing:.3px;}
+  .brand-text .t2{font-size:11.5px;color:var(--muted);}
+
+  .icon-links{display:flex; gap:8px;}
+  .icon-btn{
+    display:flex; align-items:center; gap:6px;
+    padding:8px 12px; border-radius:999px; font-size:12.5px; font-weight:700;
+    text-decoration:none; border:1.5px solid var(--line); color:var(--ink);
+    background:var(--paper-2); transition:.15s ease;
+  }
+  .icon-btn:hover{transform:translateY(-1px); box-shadow:var(--shadow);}
+  .icon-btn.wa{border-color:#2bab5e55; color:#176b3a;}
+  .icon-btn.wa:hover{background:#e8f7ee;}
+  .icon-btn.yt{border-color:#d8312955; color:#b3201a;}
+  .icon-btn.yt:hover{background:#fdecea;}
+  .icon-btn svg{width:15px;height:15px;}
+
+  /* ===== Hero / Stage frame ===== */
+  .stage{
+    background:var(--paper-2);
+    border:1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow:hidden;
+  }
+
+  /* ===== Name gate ===== */
+  .panel{padding:34px 26px;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:11.5px; font-weight:800; letter-spacing:.5px;
+    color:var(--accent); background:#1f6f5c14; border:1px solid #1f6f5c33;
+    padding:5px 12px; border-radius:999px; margin-bottom:14px;
+  }
+  h1.title{
+    font-size: clamp(22px,4.2vw,30px);
+    margin:0 0 8px; font-weight:800; color:var(--ink);
+  }
+  p.lead{color:var(--muted); font-size:14.5px; margin:0 0 22px; max-width:560px;}
+
+  .meta-row{
+    display:flex; gap:10px; flex-wrap:wrap; margin-bottom:24px;
+  }
+  .meta-chip{
+    display:flex; align-items:center; gap:7px;
+    background:var(--paper); border:1px solid var(--line);
+    border-radius:10px; padding:9px 13px; font-size:12.5px; font-weight:700;
+  }
+  .meta-chip .num{font-family:var(--mono); color:var(--accent-2); font-size:13.5px;}
+
+  label.field-label{display:block; font-size:13px; font-weight:700; margin-bottom:8px; color:var(--ink);}
+  .name-row{display:flex; gap:10px; flex-wrap:wrap;}
+  input#playerName{
+    flex:1; min-width:200px;
+    padding:14px 16px; border-radius:10px; border:1.5px solid var(--line);
+    font-size:15px; font-family:inherit; background:#fff; color:var(--ink);
+  }
+  input#playerName:focus{outline:none; border-color:var(--accent);}
+
+  .btn{
+    appearance:none; border:none; cursor:pointer; font-family:inherit;
+    border-radius:10px; padding:14px 22px; font-size:15px; font-weight:800;
+    transition:.15s ease; display:inline-flex; align-items:center; gap:8px; justify-content:center;
+  }
+  .btn-primary{background:var(--accent); color:#fff; box-shadow: 0 8px 18px -6px rgba(31,111,92,.55);}
+  .btn-primary:hover{filter:brightness(1.06); transform:translateY(-1px);}
+  .btn-primary:disabled{opacity:.5; cursor:not-allowed; transform:none;}
+  .btn-ghost{background:transparent; border:1.5px solid var(--line); color:var(--ink);}
+  .btn-ghost:hover{background:var(--paper);}
+  .btn-block{width:100%;}
+
+  .err-msg{color:var(--danger); font-size:12.5px; font-weight:700; margin-top:8px; min-height:18px;}
+
+  /* ===== Promo card ===== */
+  .promo{
+    margin-top:22px; padding:18px 18px;
+    border-radius:12px; border:1.5px dashed var(--gold);
+    background: linear-gradient(135deg,#fbf3e3,#f6f3ec);
+    display:flex; gap:14px; align-items:flex-start; flex-wrap:wrap;
+  }
+  .promo .pin{
+    width:38px;height:38px;border-radius:9px;background:var(--gold);
+    display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;
+    flex-shrink:0;
+  }
+  .promo .ptext{flex:1; min-width:200px;}
+  .promo .ptext b{display:block; font-size:14.5px; margin-bottom:4px;}
+  .promo .ptext span{font-size:13px; color:var(--muted);}
+  .promo .price{
+    font-family:var(--mono); font-weight:800; font-size:18px; color:var(--accent-2);
+  }
+
+  .credit{margin-top:18px; font-size:11.5px; color:var(--muted); text-align:center;}
+
+  /* ===== Quiz screen ===== */
+  .quiz-head{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 22px; border-bottom:1px solid var(--line);
+    background:var(--paper); gap:10px; flex-wrap:wrap;
+  }
+  .progress-wrap{flex:1; min-width:140px;}
+  .progress-text{font-size:12px; font-weight:700; color:var(--muted); margin-bottom:6px;}
+  .progress-bar{height:7px; border-radius:999px; background:#e3ded0; overflow:hidden;}
+  .progress-fill{height:100%; background:linear-gradient(90deg,var(--accent),#2a9b80); width:0%; transition:width .25s ease;}
+
+  .timer{
+    font-family:var(--mono); font-weight:800; font-size:20px;
+    background:var(--ink); color:#fff; padding:8px 16px; border-radius:10px;
+    min-width:90px; text-align:center; letter-spacing:1px;
+  }
+  .timer.warn{background:var(--danger); animation:pulse 1s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.65;}}
+
+  .q-body{padding:30px 26px 22px;}
+  .q-tag{font-size:12px; font-weight:800; color:var(--accent-2); margin-bottom:10px;}
+  .q-text{font-size:18px; font-weight:700; margin:0 0 22px; color:var(--ink); min-height:50px;}
+
+  .opts{display:flex; flex-direction:column; gap:10px; margin-bottom:8px;}
+  .opt{
+    display:flex; align-items:center; gap:12px;
+    padding:13px 16px; border-radius:10px; border:1.5px solid var(--line);
+    background:#fff; cursor:pointer; font-size:14.5px; text-align:right;
+    transition:.12s ease;
+  }
+  .opt:hover{border-color:var(--accent); background:#f3f8f6;}
+  .opt .opt-letter{
+    width:26px;height:26px;border-radius:50%; background:var(--paper); border:1.5px solid var(--line);
+    display:flex;align-items:center;justify-content:center; font-size:12px; font-weight:800; flex-shrink:0;
+    font-family:var(--mono);
+  }
+  .opt.selected{border-color:var(--accent); background:#eaf5f1;}
+  .opt.selected .opt-letter{background:var(--accent); color:#fff; border-color:var(--accent);}
+  .opt.correct{border-color:var(--accent); background:#e3f4ec;}
+  .opt.correct .opt-letter{background:var(--accent); color:#fff; border-color:var(--accent);}
+  .opt.wrong{border-color:var(--danger); background:#fbeae8;}
+  .opt.wrong .opt-letter{background:var(--danger); color:#fff; border-color:var(--danger);}
+  .opt:disabled, .opt.locked{cursor:default;}
+
+  .q-nav{display:flex; justify-content:space-between; padding:0 26px 26px; gap:10px;}
+
+  /* ===== Result screen ===== */
+  .res-head{padding:36px 26px 10px; text-align:center;}
+  .res-score{font-family:var(--mono); font-size:54px; font-weight:800; color:var(--accent); margin:6px 0;}
+  .res-sub{color:var(--muted); font-size:14px;}
+  .res-badge{
+    display:inline-block; margin-top:14px; padding:8px 18px; border-radius:999px;
+    font-weight:800; font-size:13px;
+  }
+  .grade-great{background:#e3f4ec; color:var(--accent);}
+  .grade-good{background:#fdf3e0; color:var(--gold);}
+  .grade-weak{background:#fbeae8; color:var(--danger);}
+
+  .res-actions{display:flex; gap:10px; justify-content:center; padding:10px 26px 28px; flex-wrap:wrap;}
+
+  /* ===== Leaderboard ===== */
+  .lb-section{padding:0 22px 30px;}
+  .lb-title{
+    display:flex;align-items:center;gap:8px; font-size:15px; font-weight:800;
+    margin:0 0 14px; padding-top:18px; border-top:1px solid var(--line);
+  }
+  .lb-list{display:flex; flex-direction:column; gap:8px;}
+  .lb-row{
+    display:flex; align-items:center; gap:12px;
+    padding:11px 14px; border-radius:10px; background:var(--paper); border:1px solid var(--line);
+  }
+  .lb-row.me{border-color:var(--accent); background:#eaf5f1;}
+  .lb-rank{
+    width:30px;height:30px;border-radius:50%; background:#fff; border:1.5px solid var(--line);
+    display:flex;align-items:center;justify-content:center; font-weight:800; font-size:13px; flex-shrink:0;
+    font-family:var(--mono);
+  }
+  .lb-row:nth-child(1) .lb-rank{background:#ffd76a; border-color:#e0b23c;}
+  .lb-row:nth-child(2) .lb-rank{background:#d9e2e8; border-color:#aebac2;}
+  .lb-row:nth-child(3) .lb-rank{background:#e7c7a3; border-color:#c79a64;}
+  .lb-name{flex:1; font-weight:700; font-size:14px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .lb-score{font-family:var(--mono); font-weight:800; color:var(--accent-2); font-size:14px;}
+  .lb-time{font-size:11px; color:var(--muted); font-family:var(--mono);}
+  .lb-empty{color:var(--muted); font-size:13px; text-align:center; padding:14px;}
+  .lb-loading{color:var(--muted); font-size:13px; text-align:center; padding:14px;}
+
+  /* footer fixed actions for quiz screen */
+  .quiz-foot-links{
+    display:flex; gap:8px; padding:14px 22px; border-top:1px solid var(--line);
+    background:var(--paper); flex-wrap:wrap; justify-content:center;
+  }
+
+  @media (max-width:560px){
+    .panel{padding:24px 18px;}
+    .q-body{padding:22px 18px 16px;}
+    .res-score{font-size:42px;}
+    .q-nav{padding:0 18px 22px;}
+  }
+
+  .hidden{display:none !important;}
+
+  /* warning toast for fullscreen-name validation etc */
+  .shake{animation:shakeAnim .35s;}
+  @keyframes shakeAnim{
+    10%,90%{transform:translateX(-1px);}
+    20%,80%{transform:translateX(2px);}
+    30%,50%,70%{transform:translateX(-4px);}
+    40%,60%{transform:translateX(4px);}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-mark">ب</div>
+      <div class="brand-text">
+        <div class="t1">صفحة ببساطة</div>
+        <div class="t2">مستر محمد سيد &middot; مس نورهان إبراهيم</div>
+      </div>
+    </div>
+    <div class="icon-links">
+      <a class="icon-btn wa" id="waTop" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 6.3A8.8 8.8 0 0 0 3.1 16.7L2 21l4.4-1.1a8.8 8.8 0 0 0 12.6-7.9 8.8 8.8 0 0 0-1.4-5.7zM12 19a7 7 0 0 1-3.6-1l-.3-.1-2.5.6.6-2.4-.2-.3A7 7 0 1 1 12 19zm3.9-5.2c-.2-.1-1.3-.6-1.5-.7-.2-.1-.3-.1-.5.1l-.6.8c-.1.2-.3.2-.5.1-1.2-.6-2-1.1-2.8-2.4-.1-.2-.1-.4 0-.5l.4-.6c.1-.2.1-.4 0-.5l-.5-1.3c-.1-.3-.3-.3-.5-.3h-.4c-.2 0-.4.1-.6.3-.2.2-.7.7-.7 1.7s.7 2 .8 2.1c.1.2 1.6 2.5 4 3.4 2 .8 2 .5 2.4.5.4 0 1.2-.5 1.4-1 .2-.5.2-.9.1-1z"/></svg>
+        تواصل واتساب
+      </a>
+      <a class="icon-btn yt" id="ytTop" href="https://youtube.com/@mobesoo-s?si=mzsZpbnRS3UaP_O0" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12s0-3.2-.4-4.7c-.2-.9-.9-1.6-1.8-1.8C18 5 12 5 12 5s-6 0-7.8.5c-.9.2-1.6.9-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.7c.2.9.9 1.6 1.8 1.8C6 19 12 19 12 19s6 0 7.8-.5c.9-.2 1.6-.9 1.8-1.8.4-1.5.4-4.7.4-4.7zM10 15V9l5.2 3-5.2 3z"/></svg>
+        قناة يوتيوب
+      </a>
+    </div>
+  </div>
+
+  <!-- ===================== SCREEN 1: NAME GATE ===================== -->
+  <div class="stage" id="screenGate">
+    <div class="panel">
+      <div class="eyebrow">محور الحاسب الآلي &middot; محاكي 2026 &middot; نسخة 3</div>
+      <h1 class="title">اختبار محاكي جديد (مجموعة ثالثة من الأسئلة)</h1>
+      <p class="lead">
+        50 سؤال جديد كليًا، مختلف عن النسختين السابقتين، من واقع أسئلة الجهاز المركزي للتنظيم والإدارة
+        في محور الحاسب الآلي، لكل التخصصات. كل اختبار يغطي زاوية جديدة من المنهج.
+      </p>
+
+      <div class="meta-row">
+        <div class="meta-chip">📝 <span class="num">50</span> سؤال</div>
+        <div class="meta-chip">⏱ <span class="num">10</span> دقايق</div>
+        <div class="meta-chip">🏆 قائمة متصدرين</div>
+      </div>
+
+      <label class="field-label" for="playerName">اكتب اسمك قبل بدء الاختبار</label>
+      <div class="name-row">
+        <input type="text" id="playerName" placeholder="مثال: محمد أحمد" maxlength="30" autocomplete="off">
+        <button class="btn btn-primary" id="startBtn">ابدأ الاختبار الآن</button>
+      </div>
+      <div class="err-msg" id="nameErr"></div>
+
+      <div class="promo">
+        <div class="pin">!</div>
+        <div class="ptext">
+          <b>اشترك في معسكر صفحة ببساطة</b>
+          <span>تغطية كل محاور المسابقة (لغة عربية، حاسب آلي، تربوي، ودستور) بشرح مبسّط ومتابعة من مستر محمد سيد ومس نورهان إبراهيم.</span>
+        </div>
+        <div class="price">50 ج فقط / كل المحاور</div>
+      </div>
+
+      <div class="credit">إعداد: مستر محمد سيد &middot; مس نورهان إبراهيم — مقدم من صفحة ببساطة</div>
+    </div>
+
+    <div class="lb-section">
+      <div class="lb-title">🏆 قائمة المتصدرين</div>
+      <div id="lbGatePreview" class="lb-list"><div class="lb-loading">جاري تحميل قائمة المتصدرين...</div></div>
+    </div>
+  </div>
+
+  <!-- ===================== SCREEN 2: QUIZ ===================== -->
+  <div class="stage hidden" id="screenQuiz">
+    <div class="quiz-head">
+      <div class="progress-wrap">
+        <div class="progress-text" id="progressText">السؤال 1 من 50</div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+      <div class="timer" id="timer">10:00</div>
+    </div>
+
+    <div class="q-body">
+      <div class="q-tag" id="qTag">أساسيات الحاسب</div>
+      <div class="q-text" id="qText">نص السؤال</div>
+      <div class="opts" id="optsWrap"></div>
+    </div>
+
+    <div class="q-nav">
+      <button class="btn btn-ghost" id="prevBtn">◀ السابق</button>
+      <button class="btn btn-primary" id="nextBtn">التالي ▶</button>
+    </div>
+
+    <div class="quiz-foot-links">
+      <a class="icon-btn wa" id="waQuiz" href="#" target="_blank" rel="noopener">تواصل واتساب</a>
+      <a class="icon-btn yt" id="ytQuiz" href="https://youtube.com/@mobesoo-s?si=mzsZpbnRS3UaP_O0" target="_blank" rel="noopener">قناة يوتيوب</a>
+    </div>
+  </div>
+
+  <!-- ===================== SCREEN 3: RESULT ===================== -->
+  <div class="stage hidden" id="screenResult">
+    <div class="res-head">
+      <div class="eyebrow">انتهى الاختبار</div>
+      <div class="res-score" id="resScore">0 / 50</div>
+      <div class="res-sub" id="resSub">أحسنت! دي نتيجتك في محور الحاسب الآلي</div>
+      <div class="res-badge" id="resBadge">تقييم</div>
+    </div>
+
+    <div class="res-actions">
+      <button class="btn btn-primary" id="retryBtn">إعادة الاختبار بأسئلة جديدة</button>
+      <a class="btn btn-ghost" id="waResult" href="#" target="_blank" rel="noopener">للاشتراك في المعسكر (50ج)</a>
+    </div>
+
+    <div class="lb-section">
+      <div class="lb-title">🏆 قائمة المتصدرين</div>
+      <div id="lbResult" class="lb-list"><div class="lb-loading">جاري تحميل قائمة المتصدرين...</div></div>
+    </div>
+
+    <div class="quiz-foot-links">
+      <a class="icon-btn wa" id="waResult2" href="#" target="_blank" rel="noopener">تواصل واتساب</a>
+      <a class="icon-btn yt" id="ytResult" href="https://youtube.com/@mobesoo-s?si=mzsZpbnRS3UaP_O0" target="_blank" rel="noopener">قناة يوتيوب</a>
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  // ---------- CONFIG ----------
+  var WHATSAPP_NUMBER = "201505191893"; // 0150... -> international format for wa.me
+  var WHATSAPP_LINK = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent("أستاذ محمد / مس نورهان، عايز أستفسر عن معسكر صفحة ببساطة");
+  var YOUTUBE_LINK = "https://youtube.com/@mobesoo-s?si=mzsZpbnRS3UaP_O0";
+  var QUIZ_TIME_SECONDS = 10 * 60; // 10 minutes
+  var QUESTIONS_PER_RUN = 50;
+
+  document.querySelectorAll('#waTop,#waQuiz,#waResult,#waResult2').forEach(function(el){
+    el.href = WHATSAPP_LINK;
+  });
+
+  // ---------- QUESTION BANK ----------
+  // بنك أسئلة محور الحاسب الآلي - مسابقة الجهاز المركزي للتنظيم والإدارة (معلم مساعد)
+  // مجمعة حسب المحاور الشائعة في الامتحان: أساسيات، ويندوز، وورد، إكسل، باوربوينت، أكسس، إنترنت
+  var BANK = [
+    {tag:"أساسيات الحاسب", q:"عملية تحضير القرص لاستقبال وتخزين الملفات عليه تسمى؟", o:["تهيئة القرص (Format)","نسخ القرص","ضغط القرص","فحص القرص فقط"], a:0},
+    {tag:"أساسيات الحاسب", q:"وحدة (Baud Rate) تُستخدم لقياس؟", o:["سرعة إرسال واستقبال البيانات التسلسلية","سعة التخزين","دقة الشاشة","استهلاك الطاقة"], a:0},
+    {tag:"أساسيات الحاسب", q:"من أمثلة استخدام الحاسوب على نطاق واسع في المستشفيات لمراقبة المرضى؟", o:["الأجهزة التشخيصية مثل أجهزة الأشعة المقطعية","برنامج العرض التقديمي","برنامج معالج النصوص","متصفح الإنترنت فقط"], a:0},
+    {tag:"أساسيات الحاسب", q:"أي مما يلي من البرامج الضرورية لاستخدام أي حاسب شخصي؟", o:["نظام التشغيل","قاعدة البيانات","جدول البيانات","معالج النصوص فقط"], a:0},
+    {tag:"أساسيات الحاسب", q:"رسائل SMS هي رسائل نصية تُرسل عبر؟", o:["الهاتف المحمول","الطابعة","الماسح الضوئي","السماعة"], a:0},
+    {tag:"أساسيات الحاسب", q:"عند الرغبة في تشغيل برنامج جديد على الحاسب، نبحث عادة عن ملف باسم؟", o:["Setup","Run فقط دون أي ملف آخر","صاحب الجهاز","البرنامج نفسه فقط دون ملف تثبيت"], a:0},
+    {tag:"أساسيات الحاسب", q:"الفائدة الأساسية من إعداد نسخة احتياطية للبيانات على وسيط تخزين منفصل هي؟", o:["حماية البيانات من الضياع عند تعطل الجهاز","تسريع المعالج","تقليل حجم الملفات","تحسين دقة الشاشة"], a:0},
+    {tag:"أساسيات الحاسب", q:"أي مما يلي يمتلك أكبر سعة تخزينية عادة؟", o:["قرص صلب بسعة كبيرة (Hard Disk)","القرص المرن (Floppy Disk)","القرص المضغوط العادي (CD)","قرص مرن قديم بسعة محدودة"], a:0},
+    {tag:"أساسيات الحاسب", q:"الكلمة المختلفة عن باقي الكلمات في المجموعة التالية هي؟", o:["Server","Browser","Modem","Printer"], a:0},
+    {tag:"أساسيات الحاسب", q:"لاستدعاء نظام المساعدة (Help) في أغلب البرامج نضغط المفتاح؟", o:["F1","F5","F10","Esc"], a:0},
+    {tag:"أساسيات الحاسب", q:"لغة برمجة ارتبطت تاريخيًا بتطبيقات الذكاء الاصطناعي هي؟", o:["Prolog","HTML","CSS فقط","SQL فقط"], a:0},
+
+    {tag:"نظام التشغيل ويندوز", q:"عند النقر بزر الماوس الأيمن على سطح المكتب، يظهر من بين الخيارات أمر؟", o:["New (جديد)","Save","Print","Run"], a:0},
+    {tag:"نظام التشغيل ويندوز", q:"جميع الاختصارات التالية تُستخدم في النسخ والقص واللصق ما عدا واحدًا، فما هو؟", o:["Ctrl + W","Ctrl + C","Ctrl + V","Ctrl + X"], a:0},
+    {tag:"نظام التشغيل ويندوز", q:"يمكن إنشاء أكثر من مجلد بالاسم نفسه في ويندوز بشرط أن يكونا في؟", o:["موقعين مختلفين (مسارين مختلفين)","نفس المسار بالضبط","سلة المحذوفات فقط","نفس الملف"], a:0},
+    {tag:"نظام التشغيل ويندوز", q:"عند حذف ملف من القرص الصلب في ويندوز، فإنه ينتقل أولًا إلى؟", o:["سلة المحذوفات (Recycle Bin)","الحذف النهائي مباشرة دائمًا","ذاكرة RAM","قرص آخر تلقائيًا"], a:0},
+    {tag:"نظام التشغيل ويندوز", q:"لإعادة تسمية ملف أو مجلد محدد في ويندوز نستخدم المفتاح؟", o:["F2","F5","F1","Delete"], a:0},
+    {tag:"نظام التشغيل ويندوز", q:"شريط المهام (Taskbar) في ويندوز يُستخدم بشكل أساسي لـ؟", o:["عرض البرامج المفتوحة والتبديل بينها بسهولة","تصفح الإنترنت فقط","تحرير الصور فقط","تشغيل الفيروسات فقط"], a:0},
+    {tag:"نظام التشغيل ويندوز", q:"خصائص النظام مثل اسم الجهاز ونوع المعالج تظهر من خلال؟", o:["This PC > Properties","Recycle Bin","Notepad","Paint"], a:0},
+    {tag:"نظام التشغيل ويندوز", q:"لتصغير جميع النوافذ المفتوحة وإظهار سطح المكتب مباشرة نستخدم اختصار؟", o:["Win + D","Win + L","Win + E","Win + R"], a:0},
+    {tag:"نظام التشغيل ويندوز", q:"لفتح نافذة مستكشف الملفات (File Explorer) مباشرة نستخدم اختصار؟", o:["Win + E","Win + D","Win + L","Win + R"], a:0},
+
+    {tag:"معالج النصوص Word", q:"يمكن لمحرر النصوص Word التعامل مع كل ما يلي ما عدا؟", o:["تصميم أفلام الحركة ثلاثية الأبعاد","إدراج الحواشي السفلية","التحقق من التدقيق الإملائي","إدراج الصور والجداول"], a:0},
+    {tag:"معالج النصوص Word", q:"لإدراج رمز خاص غير موجود على لوحة المفاتيح في Word نستخدم؟", o:["Insert > Symbol","Home > Font","Review > Spelling","View > Zoom"], a:0},
+    {tag:"معالج النصوص Word", q:"خاصية تصحيح الكلمات المكتوبة خطأ تلقائيًا أثناء الكتابة في Word تسمى؟", o:["AutoCorrect","Track Changes","Mail Merge","Page Break"], a:0},
+    {tag:"معالج النصوص Word", q:"لإدراج فاصل صفحات (يبدأ محتوى جديد من صفحة تالية) في Word نستخدم؟", o:["Page Break","Section Header","Footnote","Bookmark"], a:0},
+    {tag:"معالج النصوص Word", q:"لمعاينة شكل المستند قبل طباعته نستخدم؟", o:["Print Preview (ضمن نافذة الطباعة)","Save As","Spelling Check","Find & Replace"], a:0},
+    {tag:"معالج النصوص Word", q:"خاصية تتيح وضع علامة في موضع معين بالمستند للرجوع إليه سريعًا تسمى؟", o:["Bookmark","Footnote","Comment","Watermark"], a:0},
+    {tag:"معالج النصوص Word", q:"لإضافة علامة مائية (Watermark) خلف نص المستند في Word نستخدم تبويب؟", o:["Design","Home","References","Mailings"], a:0},
+
+    {tag:"الجداول الإلكترونية Excel", q:"الملف الواحد في برنامج Excel الذي يحتوي على أكثر من ورقة عمل يسمى؟", o:["Workbook","Worksheet فقط بمفرده","Cell","Range"], a:0},
+    {tag:"الجداول الإلكترونية Excel", q:"لحماية ورقة عمل بكلمة مرور ومنع التعديل عليها في Excel نستخدم؟", o:["Protect Sheet","Freeze Panes","Sort","AutoFill"], a:0},
+    {tag:"الجداول الإلكترونية Excel", q:"الدالة التي تُستخدم لإيجاد اليوم الحالي تلقائيًا في الخلية هي؟", o:["=TODAY()","=NOW() فقط للوقت","=DATE() بمعاملات","=YEAR()"], a:0},
+    {tag:"الجداول الإلكترونية Excel", q:"لإخفاء عمود معين في ورقة العمل دون حذف بياناته نستخدم؟", o:["Hide Column","Delete Column","Clear Contents","Format Cells فقط"], a:0},
+    {tag:"الجداول الإلكترونية Excel", q:"الخطأ الذي يظهر في الخلية عند القسمة على صفر في Excel هو؟", o:["#DIV/0!","#NAME?","#REF!","#VALUE!"], a:0},
+    {tag:"الجداول الإلكترونية Excel", q:"لتكرار طباعة صف العنوان (Header Row) في كل صفحة عند طباعة جدول طويل نستخدم؟", o:["Print Titles","Freeze Panes","Page Break Preview فقط","Merge Cells"], a:0},
+    {tag:"الجداول الإلكترونية Excel", q:"امتداد ملفات Excel من النوع المُمَكَّن للماكرو (Macro-Enabled) هو؟", o:[".xlsm",".xlsx",".xltx",".csv"], a:0},
+
+    {tag:"العرض التقديمي PowerPoint", q:"لإدراج فيديو من ملف على الجهاز داخل شريحة في PowerPoint نستخدم تبويب؟", o:["Insert > Video","Design","Animations","Slide Show"], a:0},
+    {tag:"العرض التقديمي PowerPoint", q:"خاصية ضبط توقيت تلقائي للتبديل بين الشرائح دون الضغط على الماوس تسمى؟", o:["Set Up Slide Show / Timing (ضمن Transitions)","Slide Master","Outline View","Rehearse Timings تحديدًا لقياس الوقت لاحقًا"], a:0},
+    {tag:"العرض التقديمي PowerPoint", q:"وضع العرض الذي يتيح للمتحدث رؤية الشريحة الحالية والتالية والملاحظات في شاشة منفصلة يسمى؟", o:["Presenter View","Slide Sorter","Reading View","Normal View"], a:0},
+    {tag:"العرض التقديمي PowerPoint", q:"لتصدير عرض PowerPoint كملف فيديو جاهز للمشاركة نستخدم؟", o:["File > Export > Create a Video","File > Print","Insert > Video","Design > Themes"], a:0},
+
+    {tag:"قواعد البيانات Access", q:"الخاصية التي تمنع إدخال قيمة مكررة في حقل معين بجدول Access تسمى؟", o:["فهرس بدون تكرار (Unique Index / No Duplicates)","الفرز (Sort)","التصفية (Filter)","النموذج (Form)"], a:0},
+    {tag:"قواعد البيانات Access", q:"لإظهار بيانات من جدولين مرتبطين معًا في استعلام واحد في Access نحتاج إلى؟", o:["ربط الجدولين بعلاقة (Join/Relationship)","استعلام واحد بدون أي ربط بين الجدولين","نموذج فقط بلا جداول","تقرير فقط بلا استعلام"], a:0},
+    {tag:"قواعد البيانات Access", q:"وضع التصميم (Design View) لجدول في Access يُستخدم أساسًا لـ؟", o:["تحديد أسماء الحقول وأنواع البيانات والخصائص","إدخال البيانات فقط دون تصميم","طباعة التقرير فقط","تشغيل الماكرو فقط"], a:0},
+
+    {tag:"الإنترنت والوسائط المتعددة", q:"برنامج الرسام (Paint) في ويندوز يدعم حفظ الصور بصيغ متعددة باستثناء صيغة معينة غير مدعومة أصلًا فيه، ومن أكثرها استخدامًا فيه هي؟", o:["BMP / JPG / PNG هي الصيغ الشائعة المدعومة","لا يدعم أي صيغة صور إطلاقًا","يدعم فقط ملفات الفيديو","يدعم فقط ملفات الصوت"], a:0},
+    {tag:"الإنترنت والوسائط المتعددة", q:"مشغل الوسائط الافتراضي في ويندوز (Windows Media Player) مخصص أساسًا لتشغيل؟", o:["ملفات الصوت والفيديو","ملفات النصوص فقط","قواعد البيانات فقط","الجداول الإلكترونية فقط"], a:0},
+    {tag:"الإنترنت والوسائط المتعددة", q:"التخزين السحابي (Cloud Storage) يتيح للمستخدم؟", o:["حفظ الملفات على خوادم عبر الإنترنت والوصول إليها من أي جهاز","تخزين الملفات على القرص الصلب المحلي فقط","تسريع المعالج عن بعد","طباعة الملفات تلقائيًا"], a:0},
+    {tag:"الإنترنت والوسائط المتعددة", q:"خدمة البريد الإلكتروني تتيح للمستخدم بشكل أساسي؟", o:["إرسال واستقبال الرسائل والمرفقات عبر الإنترنت","تصفح القنوات التلفزيونية فقط","تحرير الصور فقط","إدارة قواعد البيانات فقط"], a:0},
+    {tag:"الإنترنت والوسائط المتعددة", q:"امتداد صفحات الويب الأساسي المكتوبة بلغة HTML غالبًا هو؟", o:[".html",".xlsx",".accdb",".pptx"], a:0},
+    {tag:"الإنترنت والوسائط المتعددة", q:"رمز التواصل عبر الفيديو والصوت في الوقت الحقيقي بين شخصين أو أكثر عبر الإنترنت يسمى؟", o:["مكالمة فيديو (Video Call / Video Conferencing)","رسالة نصية فقط","بريد إلكتروني فقط","فاكس فقط"], a:0},
+
+    {tag:"أمن المعلومات", q:"تحديث نظام التشغيل والبرامج بشكل دوري يساعد بشكل أساسي في؟", o:["إغلاق الثغرات الأمنية وتحسين الحماية","زيادة وزن الجهاز فقط","تقليل سرعة الإنترنت فقط","حذف الملفات الشخصية تلقائيًا"], a:0},
+    {tag:"أمن المعلومات", q:"تشفير البيانات (Encryption) يُستخدم بشكل أساسي لـ؟", o:["حماية محتوى البيانات من الاطلاع غير المصرح به","تسريع نقل البيانات فقط","تصغير حجم الملف فقط","تلوين الملفات فقط"], a:0},
+    {tag:"أمن المعلومات", q:"من علامات أن رسالة بريد إلكتروني قد تكون احتيالية (Phishing)؟", o:["طلب بيانات حساسة عبر رابط مشبوه من مرسل غير معروف","وصولها من جهة تعرفها بمحتوى متوقع","عدم وجود أي رابط بها","كتابتها بلغة رسمية فقط"], a:0},
+
+    {tag:"أساسيات الحاسب", q:"الجهاز الذي يقوم بتكبير الصوت الخارج من الحاسب يسمى؟", o:["السماعات (Speakers)","الميكروفون","الماسح الضوئي","لوحة المفاتيح"], a:0},
+    {tag:"نظام التشغيل ويندوز", q:"لإغلاق الحاسب بشكل صحيح وآمن نستخدم أمر؟", o:["Shut Down من قائمة Start","فصل الكهرباء مباشرة دون إغلاق البرامج","الضغط المطول على زر التشغيل دائمًا","فك القابس من الكهرباء فجأة"], a:0},
+    {tag:"معالج النصوص Word", q:"لاستبدال كلمة معينة بأخرى في كل المستند دفعة واحدة في Word نستخدم؟", o:["Find & Replace","Spelling & Grammar","Word Count","Thesaurus"], a:0},
+    {tag:"الجداول الإلكترونية Excel", q:"لمعرفة عدد الكلمات أو القيم النصية فقط دون الأرقام في نطاق محدد نستخدم؟", o:["=COUNTA() مطروحًا منها =COUNT() لو احتجنا النصوص فقط","=SUM()","=AVERAGE()","=MAX()"], a:0},
+    {tag:"الإنترنت والوسائط المتعددة", q:"محرك البحث (Search Engine) هو أداة تُستخدم لـ؟", o:["البحث عن صفحات ومعلومات على شبكة الإنترنت","تحرير الفيديوهات فقط","تثبيت البرامج فقط","ضغط الملفات فقط"], a:0}
+  ];
+
+  // ---------- STATE ----------
+  var quizQuestions = [];
+  var currentIndex = 0;
+  var answers = []; // {selected, correct, qIndexInQuiz}
+  var timerInterval = null;
+  var timeLeft = QUIZ_TIME_SECONDS;
+  var playerName = "";
+  var quizStartTs = 0;
+
+  // ---------- ELEMENTS ----------
+  var screenGate = document.getElementById('screenGate');
+  var screenQuiz = document.getElementById('screenQuiz');
+  var screenResult = document.getElementById('screenResult');
+
+  var nameInput = document.getElementById('playerName');
+  var startBtn = document.getElementById('startBtn');
+  var nameErr = document.getElementById('nameErr');
+
+  var qTag = document.getElementById('qTag');
+  var qText = document.getElementById('qText');
+  var optsWrap = document.getElementById('optsWrap');
+  var prevBtn = document.getElementById('prevBtn');
+  var nextBtn = document.getElementById('nextBtn');
+  var progressText = document.getElementById('progressText');
+  var progressFill = document.getElementById('progressFill');
+  var timerEl = document.getElementById('timer');
+
+  var resScore = document.getElementById('resScore');
+  var resSub = document.getElementById('resSub');
+  var resBadge = document.getElementById('resBadge');
+  var retryBtn = document.getElementById('retryBtn');
+
+  // ---------- HELPERS ----------
+  function shuffle(arr){
+    var a = arr.slice();
+    for(var i=a.length-1;i>0;i--){
+      var j = Math.floor(Math.random()*(i+1));
+      var tmp=a[i]; a[i]=a[j]; a[j]=tmp;
+    }
+    return a;
+  }
+
+  function buildQuizSet(){
+    var pool = shuffle(BANK);
+    var count = Math.min(QUESTIONS_PER_RUN, pool.length);
+    var chosen = pool.slice(0, count);
+    // shuffle options within each question too, keep correct index mapped
+    return chosen.map(function(item){
+      var letters = item.o.map(function(text, idx){ return {text:text, isCorrect: idx===item.a}; });
+      var shuffledOpts = shuffle(letters);
+      var correctIdx = shuffledOpts.findIndex(function(o){ return o.isCorrect; });
+      return {
+        tag:item.tag,
+        q:item.q,
+        opts: shuffledOpts.map(function(o){return o.text;}),
+        correct: correctIdx
+      };
+    });
+  }
+
+  function fmtTime(sec){
+    var m = Math.floor(sec/60);
+    var s = sec%60;
+    return (m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+  }
+
+  function showScreen(name){
+    screenGate.classList.add('hidden');
+    screenQuiz.classList.add('hidden');
+    screenResult.classList.add('hidden');
+    if(name==='gate') screenGate.classList.remove('hidden');
+    if(name==='quiz') screenQuiz.classList.remove('hidden');
+    if(name==='result') screenResult.classList.remove('hidden');
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  // ---------- STORAGE (leaderboard) ----------
+  async function loadLeaderboard(){
+    try{
+      var res = await window.storage.list('score3:', true);
+      if(!res || !res.keys || res.keys.length===0) return [];
+      var entries = [];
+      for(var i=0;i<res.keys.length;i++){
+        try{
+          var item = await window.storage.get(res.keys[i], true);
+          if(item && item.value){
+            var parsed = JSON.parse(item.value);
+            entries.push(parsed);
+          }
+        }catch(e){ /* skip broken key */ }
+      }
+      entries.sort(function(a,b){
+        if(b.score !== a.score) return b.score - a.score;
+        return (a.timeUsed||9999) - (b.timeUsed||9999);
+      });
+      return entries.slice(0,10);
+    }catch(e){
+      return [];
+    }
+  }
+
+  function renderLeaderboard(targetEl, entries, highlightName){
+    if(!entries || entries.length===0){
+      targetEl.innerHTML = '<div class="lb-empty">لسه مفيش نتايج. كن أول المتصدرين!</div>';
+      return;
+    }
+    var medals = ['🥇','🥈','🥉'];
+    var html = '';
+    entries.forEach(function(e, idx){
+      var isMe = highlightName && e.name === highlightName && idx === 0 ? false : false;
+      html += '<div class="lb-row'+(e._isMe?' me':'')+'">'+
+        '<div class="lb-rank">'+(medals[idx] || (idx+1))+'</div>'+
+        '<div class="lb-name">'+escapeHtml(e.name)+'</div>'+
+        '<div class="lb-time">'+fmtTime(e.timeUsed||0)+'</div>'+
+        '<div class="lb-score">'+e.score+'/50</div>'+
+      '</div>';
+    });
+    targetEl.innerHTML = html;
+  }
+
+  function escapeHtml(str){
+    var div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  async function refreshLeaderboards(highlightName){
+    var entries = await loadLeaderboard();
+    renderLeaderboard(document.getElementById('lbGatePreview'), entries, highlightName);
+    renderLeaderboard(document.getElementById('lbResult'), entries, highlightName);
+  }
+
+  async function saveScore(name, score, timeUsed){
+    try{
+      var key = 'score3:' + Date.now() + '_' + Math.random().toString(36).slice(2,7);
+      await window.storage.set(key, JSON.stringify({name:name, score:score, timeUsed:timeUsed, ts:Date.now()}), true);
+    }catch(e){ /* fail silently, don't block UX */ }
+  }
+
+  // ---------- QUIZ FLOW ----------
+  function startQuiz(){
+    var nm = nameInput.value.trim();
+    if(nm.length < 2){
+      nameErr.textContent = "من فضلك، اكتب اسمك (حرفين على الأقل) قبل البدء.";
+      nameInput.classList.add('shake');
+      setTimeout(function(){ nameInput.classList.remove('shake'); }, 400);
+      return;
+    }
+    nameErr.textContent = "";
+    playerName = nm;
+    quizQuestions = buildQuizSet();
+    currentIndex = 0;
+    answers = new Array(quizQuestions.length).fill(null);
+    timeLeft = QUIZ_TIME_SECONDS;
+    quizStartTs = Date.now();
+
+    showScreen('quiz');
+    renderQuestion();
+    startTimer();
+  }
+
+  function startTimer(){
+    clearInterval(timerInterval);
+    updateTimerDisplay();
+    timerInterval = setInterval(function(){
+      timeLeft--;
+      updateTimerDisplay();
+      if(timeLeft <= 0){
+        clearInterval(timerInterval);
+        finishQuiz();
+      }
+    }, 1000);
+  }
+
+  function updateTimerDisplay(){
+    timerEl.textContent = fmtTime(Math.max(timeLeft,0));
+    if(timeLeft <= 60){
+      timerEl.classList.add('warn');
+    } else {
+      timerEl.classList.remove('warn');
+    }
+  }
+
+  function renderQuestion(){
+    var item = quizQuestions[currentIndex];
+    qTag.textContent = item.tag;
+    qText.textContent = (currentIndex+1) + ". " + item.q;
+    progressText.textContent = "السؤال " + (currentIndex+1) + " من " + quizQuestions.length;
+    progressFill.style.width = (((currentIndex+1)/quizQuestions.length)*100) + "%";
+
+    optsWrap.innerHTML = "";
+    var picked = answers[currentIndex];
+    var letters = ["أ","ب","ج","د"];
+
+    item.opts.forEach(function(optText, idx){
+      var btn = document.createElement('button');
+      btn.className = 'opt';
+      btn.type = 'button';
+
+      if(picked !== null){
+        btn.classList.add('locked');
+        btn.disabled = true;
+        if(idx === item.correct) btn.classList.add('correct');
+        if(idx === picked && picked !== item.correct) btn.classList.add('wrong');
+        if(idx === picked) btn.classList.add('selected');
+      }
+
+      btn.innerHTML = '<span class="opt-letter">'+letters[idx]+'</span><span>'+escapeHtml(optText)+'</span>';
+      btn.addEventListener('click', function(){
+        if(answers[currentIndex] !== null) return;
+        answers[currentIndex] = idx;
+        renderQuestion();
+      });
+      optsWrap.appendChild(btn);
+    });
+
+    prevBtn.disabled = currentIndex === 0;
+    prevBtn.style.opacity = currentIndex === 0 ? .5 : 1;
+    nextBtn.textContent = (currentIndex === quizQuestions.length - 1) ? "إنهاء الاختبار ✓" : "التالي ▶";
+  }
+
+  prevBtn.addEventListener('click', function(){
+    if(currentIndex > 0){
+      currentIndex--;
+      renderQuestion();
+    }
+  });
+
+  nextBtn.addEventListener('click', function(){
+    if(currentIndex < quizQuestions.length - 1){
+      currentIndex++;
+      renderQuestion();
+    } else {
+      finishQuiz();
+    }
+  });
+
+  async function finishQuiz(){
+    clearInterval(timerInterval);
+    var score = 0;
+    quizQuestions.forEach(function(item, idx){
+      if(answers[idx] === item.correct) score++;
+    });
+    var timeUsed = QUIZ_TIME_SECONDS - Math.max(timeLeft,0);
+
+    resScore.textContent = score + " / " + quizQuestions.length;
+    var pct = score / quizQuestions.length;
+    var gradeText, gradeClass;
+    if(pct >= 0.8){ gradeText = "مستوى ممتاز 🌟"; gradeClass = "grade-great"; }
+    else if(pct >= 0.5){ gradeText = "مستوى جيد، يحتاج مزيد من المراجعة"; gradeClass = "grade-good"; }
+    else { gradeText = "يحتاج مراجعة مكثفة قبل الامتحان"; gradeClass = "grade-weak"; }
+
+    resBadge.textContent = gradeText;
+    resBadge.className = "res-badge " + gradeClass;
+    resSub.textContent = "يا " + playerName + "، خلصت الاختبار في " + fmtTime(timeUsed) + ". استمر في المراجعة!";
+
+    showScreen('result');
+    await saveScore(playerName, score, timeUsed);
+    await refreshLeaderboards(playerName);
+  }
+
+  retryBtn.addEventListener('click', function(){
+    showScreen('gate');
+  });
+
+  startBtn.addEventListener('click', startQuiz);
+  nameInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter') startQuiz();
+  });
+
+  // initial load
+  refreshLeaderboards();
+  showScreen('gate');
+
+})();
+</script>
+</body>
+</html>
